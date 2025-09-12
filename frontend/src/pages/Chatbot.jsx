@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import Navbar from "../components/Navbar.jsx"; // Adjust path if needed
+import Navbar from "../components/Navbar.jsx"; 
 
-// Sidebar Component
 const Sidebar = () => (
   <div className="w-64 bg-base-200 p-4 flex flex-col">
     <h2 className="text-xl font-bold mb-4">Chats</h2>
@@ -12,17 +11,30 @@ const Sidebar = () => (
   </div>
 );
 
-// Message Component
-const Message = ({ sender, text }) => (
+const Message = ({ sender, text, isLink }) => (
   <div className={`chat ${sender === "user" ? "chat-end" : "chat-start"} mb-2`}>
-    <div className="chat-bubble">{text}</div>
+    <div className="chat-bubble">
+      {isLink ? (
+        <span>
+          {text}{" "}
+          <a
+            href="/dashboard"
+            className="underline text-blue-400 hover:text-blue-600"
+          >
+            Click here
+          </a>
+        </span>
+      ) : (
+        text
+      )}
+    </div>
   </div>
 );
 
-// Main Chatbot Component
 const Chatbot = () => {
   const [messages, setMessages] = useState([
     { sender: "bot", text: "Hello! How can I assist you today?" },
+    { sender: "bot", text: "While our backend is under development,", isLink: true },
   ]);
   const [input, setInput] = useState("");
 

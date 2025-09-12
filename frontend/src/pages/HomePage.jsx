@@ -50,16 +50,24 @@ const HomePage = () => {
 
   const isCoffee = theme === "coffee";
 
-  const getTextClasses = () =>
-    `${isCoffee ? "text-gray-200" : "text-[#3fc1c9] font-bold"}`;
+  // Professional color scheme for light and dark themes
+  const getTextClasses = () => {
+    if (isCoffee) return "text-gray-200";
+    if (theme === "dark") return "text-gray-300";
+    return "text-gray-700";
+  };
 
-  const getTickColor = () =>
-    isCoffee ? "text-white" : "text-[#3fc1c9]";
+  const getTickColor = () => {
+    if (isCoffee) return "text-yellow-400";
+    if (theme === "dark") return "text-teal-400";
+    return "text-teal-600";
+  };
 
-  const getButtonClasses = () =>
-    isCoffee
-      ? "bg-yellow-600 text-white hover:scale-105"
-      : "bg-[#3fc1c9] text-white hover:scale-105";
+  const getButtonClasses = () => {
+    if (isCoffee) return "bg-yellow-600 text-white hover:scale-105";
+    if (theme === "dark") return "bg-teal-500 text-white hover:scale-105";
+    return "bg-teal-600 text-white hover:scale-105";
+  };
 
   const faqData = [
     {
@@ -120,28 +128,40 @@ const HomePage = () => {
     <div className="min-h-screen">
       <Navbar />
 
-      {/* Hero Section */}
-      <div className="flex flex-col lg:flex-row px-6 gap-6 mt-4 pt-20">
-        <div className="lg:w-1/2 w-full flex items-start justify-center">
-          <div className="w-[600px] h-auto">
-            <ImageCarousel />
-          </div>
-        </div>
-        <div className="lg:w-1/2 w-full flex flex-col justify-center items-center text-center">
-          <motion.h1 initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-4xl font-bold mb-4">
-            Welcome to PrepMate
-          </motion.h1>
-          <p className={`text-lg ${getTextClasses()} mb-2`}>
-            Your personalized study planner and productivity partner.
-          </p>
-          <p className={`text-base ${getTextClasses()} mb-6 mt-3`}>
-            Track your goals, manage your time, and prepare smartly — all in one place.
-          </p>
-          <motion.button onClick={goToChatbot} whileHover={{ scale: 1.1 }} className={`mt-6 px-12 py-3 text-2xl rounded-full font-semibold transition-transform duration-500 shadow-lg ${getButtonClasses()}`}>
-            Get Started
-          </motion.button>
-        </div>
-      </div>
+            {/* Hero Section */}
+<div
+  id="home-section"
+  className="flex flex-col lg:flex-row px-6 gap-6 mt-4 pt-20"
+>
+  <div className="lg:w-1/2 w-full flex items-start justify-center">
+    <div className="w-[600px] h-auto">
+      <ImageCarousel />
+    </div>
+  </div>
+  <div className="lg:w-1/2 w-full flex flex-col justify-center items-center text-center">
+    <motion.h1
+      initial={{ opacity: 0, y: -30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="text-4xl font-bold mb-4"
+    >
+      Welcome to PrepMate
+    </motion.h1>
+    <p className={`text-lg ${getTextClasses()} mb-2`}>
+      Your personalized study planner and productivity partner.
+    </p>
+    <p className={`text-base ${getTextClasses()} mb-6 mt-3`}>
+      Track your goals, manage your time, and prepare smartly — all in one place.
+    </p>
+    <motion.button
+      onClick={goToChatbot}
+      whileHover={{ scale: 1.1 }}
+      className={`mt-6 px-12 py-3 text-2xl rounded-full font-semibold transition-transform duration-500 shadow-lg ${getButtonClasses()}`}
+    >
+      Get Started
+    </motion.button>
+  </div>
+</div>
 
       {/* Features Section */}
       <div id="features-section" className="w-full flex flex-col items-center justify-center px-6 py-16 text-center">
@@ -173,26 +193,55 @@ const HomePage = () => {
       </div>
 
       {/* FAQ Section */}
-      <div className="w-full px-6 py-16 flex flex-col items-center justify-center">
-        <h2 className="text-5xl font-bold mb-10">Frequently Asked Questions</h2>
-        <div className="w-full max-w-4xl">
-          {faqData.map((faq, index) => (
-            <div key={index} className={`border-b py-4 transition-all duration-300 ${isCoffee ? "border-yellow-600" : "border-[#3fc1c9]"}`}>
-              <button onClick={() => toggleFAQ(index)} className="flex justify-between w-full items-center text-left">
-                <span className={`text-xl font-semibold ${getTextClasses()}`}>{faq.question}</span>
-                <span className={`text-2xl font-bold ${getTickColor()}`}>{activeIndex === index ? "-" : "+"}</span>
-              </button>
-              <AnimatePresence>
-                {activeIndex === index && (
-                  <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className={`mt-3 text-base ${getTextClasses()}`}>
-                    {faq.answer}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
-        </div>
+<div
+  id="faq-section"
+  className="w-full px-6 py-16 flex flex-col items-center justify-center"
+>
+  <h2 className="text-5xl font-bold mb-10">Frequently Asked Questions</h2>
+  <div className="w-full max-w-4xl">
+    {faqData.map((faq, index) => (
+      <div
+        key={index}
+        className={`border-b py-4 transition-all duration-300 ${
+          isCoffee
+            ? "border-yellow-600"
+            : theme === "dark"
+            ? "border-teal-500"
+            : "border-teal-600"
+        }`}
+      >
+        <button
+          onClick={() => toggleFAQ(index)}
+          className="flex justify-between w-full items-center text-left"
+        >
+          <span
+            className={`text-xl font-semibold ${getTextClasses()}`}
+          >
+            {faq.question}
+          </span>
+          <span
+            className={`text-2xl font-bold ${getTickColor()}`}
+          >
+            {activeIndex === index ? "-" : "+"}
+          </span>
+        </button>
+        <AnimatePresence>
+          {activeIndex === index && (
+            <motion.p
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className={`mt-3 text-base ${getTextClasses()}`}
+            >
+              {faq.answer}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
+    ))}
+  </div>
+</div>
+
 
       {/* Meet the Makers Section */}
       <section className="w-full px-6 py-20 bg-gradient-to-br from-[#e0f7fa] to-[#fff] dark:from-[#2a2a2a] dark:to-[#1f1f1f]">
@@ -201,7 +250,7 @@ const HomePage = () => {
           {teamMembers.map((member, idx) => (
             <motion.a key={idx} href={member.cv} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.08 }} className="group cursor-pointer flex flex-col items-center">
               <img src={member.img} alt={member.name} className="w-60 h-60 object-cover rounded-full shadow-lg transition-transform duration-300 group-hover:scale-110" />
-              <h3 className="mt-4 text-xl font-semibold">{member.name}</h3>
+              <h3 className="mt-4 text-xl font-semibold text-gray-800 dark:text-gray-200">{member.name}</h3>
             </motion.a>
           ))}
         </div>
@@ -209,13 +258,18 @@ const HomePage = () => {
 
       {/* Scroll-to-Top Button */}
       {showScrollTop && (
-        <button className="fixed bottom-6 right-6 bg-[#3fc1c9] text-white p-3 rounded-full shadow-lg hover:scale-110 transition" onClick={scrollToTop}>
+        <button className="fixed bottom-6 right-6 bg-teal-600 text-white p-3 rounded-full shadow-lg hover:scale-110 transition" onClick={scrollToTop}>
           <FaArrowUp />
         </button>
       )}
 
+
+
+
+      
+
       {/* Footer */}
-      <footer className={`w-full px-6 py-10 mt-10 ${isCoffee ? "bg-yellow-900 text-white" : "bg-[#f0f0f0] text-[#333]"}`}>
+      <footer className={`w-full px-6 py-10 mt-10 ${isCoffee ? "bg-yellow-900 text-white" : theme === "dark" ? "bg-gray-900 text-gray-300" : "bg-[#f9f9f9] text-gray-700"}`}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           <div>
             <h3 className="text-xl font-semibold mb-4">About Us</h3>
@@ -261,5 +315,7 @@ const HomePage = () => {
     </div>
   );
 };
+
+
 
 export default HomePage;
